@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="color-scheme" content="light dark" />
+        <meta name="referrer" content="no-referrer" />
+        <title>Feynman Lectures | Listening room</title>
+        <link rel="stylesheet" href="./style.css" />
+        <script type="module" src="./player.js"></script>
+    </head>
+    <body>
+        <main>
+            <header>
+                <a class="home" href="../">jonwis.github.io</a>
+                <p class="eyebrow">Caltech, 1961-1964</p>
+                <h1>The Feynman Lectures</h1>
+                <p class="intro">
+                    A listening room for an extraordinary physics course.
+                    Pick a lecture, settle in, and return where you left off.
+                </p>
+            </header>
+
+            <section class="player" aria-labelledby="now-playing">
+                <p class="eyebrow">On the tape</p>
+                <h2 id="now-playing">Loading the lecture catalog...</h2>
+                <p id="lecture-detail"></p>
+                <audio id="audio" controls preload="metadata">
+                    Your browser does not support HTML audio.
+                </audio>
+                <div class="transport">
+                    <button id="previous" type="button" disabled>
+                        Previous lecture
+                    </button>
+                    <button id="next" type="button" disabled>
+                        Next lecture
+                    </button>
+                    <a id="chapter" hidden>Read the chapter at Caltech</a>
+                </div>
+                <p id="playback-status" role="status" aria-live="polite">
+                    Playback starts when you press Play.
+                </p>
+                <p id="media-error" role="alert" hidden></p>
+                <div class="saved">
+                    <span id="saved-position">No listening position saved yet.</span>
+                    <button id="forget" type="button">Forget my progress</button>
+                </div>
+                <p id="storage-error" role="alert" hidden></p>
+            </section>
+
+            <section aria-labelledby="catalog-heading">
+                <div class="catalog-header">
+                    <h2 id="catalog-heading">The recordings</h2>
+                    <span id="count" role="status"></span>
+                </div>
+                <div class="filters">
+                    <label>
+                        Find a lecture
+                        <input
+                            id="search"
+                            type="search"
+                            placeholder="Title, recording number, or date"
+                        />
+                    </label>
+                    <label>
+                        Volume
+                        <select id="volume">
+                            <option value="">All volumes</option>
+                            <option value="I">I: Mainly mechanics</option>
+                            <option value="II">II: Electromagnetism and matter</option>
+                            <option value="III">III: Quantum mechanics</option>
+                            <option value="TIPS">Tips on Physics</option>
+                        </select>
+                    </label>
+                </div>
+                <ol id="lectures" aria-label="Lecture recordings"></ol>
+                <p id="empty" hidden>No lectures match your search.</p>
+                <p id="catalog-error" role="alert" hidden></p>
+            </section>
+
+            <footer>
+                <p>
+                    An independent player for
+                    <a href="https://www.feynmanlectures.caltech.edu/flptapes.html"
+                        >Caltech's original lecture recordings</a
+                    >. Audio streams directly from Caltech. No recordings,
+                    transcripts, or course material are hosted here.
+                    All rights to the recordings remain with their owners.
+                </p>
+                <p>
+                    This page stores one first-party cookie with your last
+                    lecture and timestamp for up to one year. It stays in this
+                    browser and is not synced between devices. There are no
+                    analytics, accounts, or subscription services. Browser
+                    settings or private browsing may clear your progress.
+                </p>
+            </footer>
+            <noscript>
+                JavaScript is needed for the player and saved progress.
+                <a href="https://www.feynmanlectures.caltech.edu/flptapes.html"
+                    >Listen on the original Caltech site.</a
+                >
+            </noscript>
+        </main>
+    </body>
+</html>
